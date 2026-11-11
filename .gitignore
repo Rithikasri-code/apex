@@ -1,0 +1,10 @@
+build/
+bin/
+*.exe
+*.obj
+*.o
+*.pdb
+*.ilk
+.vscode/
+.idea/
+.DS_Store
