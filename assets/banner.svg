@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 240" width="100%" height="240">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080c14" />
+      <stop offset="50%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#060910" />
+    </linearGradient>
+    <linearGradient id="bidGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0.4" />
+    </linearGradient>
+    <linearGradient id="askGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0.4" />
+    </linearGradient>
+    <linearGradient id="neonCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-color="#06b6d4" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <style>
+    .mono { font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+  </style>
+
+  <!-- Border & Frame -->
+  <rect x="2" y="2" width="896" height="236" rx="12" fill="url(#bg)" stroke="#1e293b" stroke-width="2" />
+  <rect x="8" y="8" width="884" height="224" rx="8" fill="none" stroke="#06b6d4" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.25" />
+
+  <!-- Market Depth Chart Background (Left: Bids Green, Right: Asks Red) -->
+  <path d="M 40 210 L 40 180 L 80 180 L 120 150 L 160 140 L 200 110 L 240 100 L 280 80 L 320 80 L 320 210 Z" fill="url(#bidGrad)" stroke="#10b981" stroke-width="1.5" opacity="0.6" />
+  <path d="M 580 210 L 580 80 L 620 80 L 660 100 L 700 110 L 740 140 L 780 150 L 820 180 L 860 180 L 860 210 Z" fill="url(#askGrad)" stroke="#ef4444" stroke-width="1.5" opacity="0.6" />
+
+  <!-- Candlestick Accents on Left -->
+  <g transform="translate(60, 45)" stroke="#10b981" stroke-width="1.5">
+    <line x1="20" y1="10" x2="20" y2="40" />
+    <rect x="16" y="18" width="8" height="15" fill="#10b981" />
+    <line x1="45" y1="5" x2="45" y2="35" />
+    <rect x="41" y="12" width="8" height="16" fill="#10b981" />
+  </g>
+
+  <!-- Candlestick Accents on Right -->
+  <g transform="translate(775, 45)" stroke="#ef4444" stroke-width="1.5">
+    <line x1="20" y1="5" x2="20" y2="35" />
+    <rect x="16" y="10" width="8" height="18" fill="#ef4444" />
+    <line x1="45" y1="12" x2="45" y2="42" />
+    <rect x="41" y="20" width="8" height="14" fill="#ef4444" />
+  </g>
+
+  <!-- Corner Brackets -->
+  <path d="M 16 32 L 16 16 L 32 16" fill="none" stroke="#06b6d4" stroke-width="2" />
+  <path d="M 884 32 L 884 16 L 868 16" fill="none" stroke="#06b6d4" stroke-width="2" />
+  <path d="M 16 208 L 16 224 L 32 224" fill="none" stroke="#06b6d4" stroke-width="2" />
+  <path d="M 884 208 L 884 224 L 868 224" fill="none" stroke="#06b6d4" stroke-width="2" />
+
+  <!-- Main Titles -->
+  <text x="450" y="52" text-anchor="middle" fill="#06b6d4" class="mono" font-size="13" letter-spacing="2">&lt;QUANT_SYSTEMS / MATCHING_ENGINE&gt;</text>
+  <text x="450" y="100" text-anchor="middle" fill="#f8fafc" class="sans" font-size="40" font-weight="900" letter-spacing="5" filter="url(#softGlow)">APEX</text>
+  <text x="450" y="130" text-anchor="middle" fill="#94a3b8" class="sans" font-size="13.5" font-weight="600" letter-spacing="1.5">ULTRA-LOW-LATENCY DETERMINISTIC LIMIT ORDER BOOK IN C++20</text>
+
+  <!-- Divider -->
+  <line x1="220" y1="146" x2="680" y2="146" stroke="#1e293b" stroke-width="1" />
+
+  <!-- Feature Pills -->
+  <g transform="translate(145, 162)">
+    <rect x="0" y="0" width="135" height="26" rx="6" fill="#0f172a" stroke="#06b6d4" stroke-width="1" stroke-opacity="0.6" />
+    <text x="67" y="17" text-anchor="middle" fill="#e0f2fe" class="mono" font-size="11">C++20 / CMake</text>
+
+    <rect x="150" y="0" width="145" height="26" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1" stroke-opacity="0.6" />
+    <text x="222" y="17" text-anchor="middle" fill="#d1fae5" class="mono" font-size="11">Zero Allocations</text>
+
+    <rect x="310" y="0" width="145" height="26" rx="6" fill="#0f172a" stroke="#3b82f6" stroke-width="1" stroke-opacity="0.6" />
+    <text x="382" y="17" text-anchor="middle" fill="#dbeafe" class="mono" font-size="11">Lock-Free SPSC</text>
+
+    <rect x="470" y="0" width="135" height="26" rx="6" fill="#0f172a" stroke="#06b6d4" stroke-width="1" stroke-opacity="0.6" />
+    <text x="537" y="17" text-anchor="middle" fill="#e0f2fe" class="mono" font-size="11">&lt; 50ns Latency</text>
+  </g>
+
+  <!-- Bottom subtitle -->
+  <text x="450" y="214" text-anchor="middle" fill="#64748b" class="mono" font-size="11">5,000,000+ Orders/Sec • Price-Time FIFO Priority • Cache-Line Aligned (alignas(64))</text>
+</svg>
