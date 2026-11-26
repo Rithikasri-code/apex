@@ -82,26 +82,6 @@ The thread-safe order pipeline uses a Single-Producer Single-Consumer (SPSC) rin
 ### 4. **Fixed-Point Decimal Arithmetic**
 Floating-point numbers (`float`/`double`) suffer from IEEE-754 representation error and non-associative rounding. Apex represents prices as unsigned 64-bit fixed-point integers (`Price = uint64_t`), guaranteeing exact bitwise determinism and high performance.
 
-## 📡 Institutional FIX 4.2 Protocol & Market Data
-
-Apex includes an integrated, zero-allocation **FIX 4.2 protocol parser and message generator** for direct connectivity with high-frequency institutional trading desks:
-
-* **Zero-Allocation FIX Parser:** Parses tag-value byte streams into zero-copy `std::string_view` fields without memory allocation.
-* **Outbound Execution Report Codec:** Automatically generates compliant FIX `35=8` Execution Reports with real-time checksum computation.
-* **Incremental Level 2 Dissemination:** Real-time publication of order adds, amendments, and cancellations with monotonic sequence numbers for gap detection.
-
-```mermaid
-flowchart LR
-    A["Raw TCP / SOH Stream"] --> B["FixParser (Zero-Allocation)"]
-    B --> C["apex::Order Intrusive POD"]
-    C --> D["SPSC Lock-Free RingBuffer"]
-    D --> E["apex::OrderBook Engine"]
-    E --> F["MarketDataPublisher (L2)"]
-    E --> G["FixGenerator (ExecutionReport)"]
-```
-
-See [FIX_SPECIFICATION.md](docs/FIX_SPECIFICATION.md) for full protocol definitions and tag mappings.
-
 ---
 
 ## 🛠️ Supported Order Semantics
